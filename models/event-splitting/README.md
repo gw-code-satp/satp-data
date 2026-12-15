@@ -72,4 +72,4 @@ GPT-5.5 and GPT-4.1 looked better on the 40-report pilot (91% left whole) than o
 
 **Conclusion, December 14: still not worth it; code each SATP entry whole.** Every variant and model is at or below the 96% from leaving reports whole. Some "over-splits" are probably coder under-splits (one report says "in two separate incidents" but was coded as one; #29), which a review of the single-incident splits could settle. Reports that come back with no incident (a truncated summary) should be kept whole. Cost of this round: about $9, plus about $5 for the open-weight models (including the looping DeepInfra replies).
 
-Responses and per-report counts are kept outside the repository (`~/Documents/satp-event-splitting/`), since they hold SATP text.
+Responses and per-report counts are kept outside the repository (`~/Documents/gw-code-satp/data/satp-event-splitting/`), since they hold SATP text.

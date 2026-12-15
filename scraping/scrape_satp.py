@@ -16,7 +16,7 @@ shows no years is retried without its trailing space, then with the district's f
 
 SATP's terms: its material is for academic and research purposes, and may not be
 reproduced or copied without the owners' consent. The HTML and the entries stay local
-(default ~/Documents/satp-scrape, outside the repository); do not publish the text.
+(default ~/Documents/gw-code-satp/data/satp-scrape, outside the repository); do not publish the text.
 
 Usage (from the repository root; about 5 s between requests):
     python scraping/scrape_satp.py --start 2017-01 --end 2026-12            # all stages
@@ -52,7 +52,7 @@ ap.add_argument("--stage", type=int, choices=[1, 2, 3], help="stop after this st
 ap.add_argument("--refresh", nargs="*", default=[], help="months (YYYY-MM) to refetch everywhere")
 ap.add_argument("--delay", type=float, default=5.0)
 ap.add_argument("--only", help="regex on district slugs (state-district), for testing")
-ap.add_argument("--out", type=Path, default=Path("~/Documents/satp-scrape"))
+ap.add_argument("--out", type=Path, default=Path("~/Documents/gw-code-satp/data/satp-scrape"))
 args = ap.parse_args()
 OUT = args.out.expanduser()
 last_request = 0.0

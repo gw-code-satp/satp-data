@@ -22,7 +22,7 @@ Usage (from the repository root; OPENAI_API_KEY in the environment or ~/.Renviro
         --schema-in-prompt --max-tokens 1000
         # open models through the Hugging Face router (HF_TOKEN in the environment or the cached login);
         # Llama loops on blank lines when the provider enforces the schema, hence --schema-in-prompt
-Responses are cached in --out (default ~/Documents/satp-event-splitting, outside the
+Responses are cached in --out (default ~/Documents/gw-code-satp/data/satp-event-splitting, outside the
 repository: it holds SATP text), so reruns only call the API for missing reports.
 """
 
@@ -56,7 +56,7 @@ ap.add_argument("--schema-in-prompt", action="store_true",
                 help="give the JSON schema in the prompt and check replies here, instead of having the provider "
                      "enforce it: enforced schemas let Llama-3.3 loop on blank lines (9-75%% of replies, by provider)")
 ap.add_argument("--limit", type=int, help="only the first N reports of the shuffled sample")
-ap.add_argument("--out", type=Path, default=Path("~/Documents/satp-event-splitting"))
+ap.add_argument("--out", type=Path, default=Path("~/Documents/gw-code-satp/data/satp-event-splitting"))
 args = ap.parse_args()
 OUT = args.out.expanduser() / (f"{args.model.split('/')[-1]}-{args.prompt}" + ("-fresh" if args.singles == "fresh" else ""))
 REASONING = args.model.startswith(("gpt-5", "o1", "o3", "o4"))

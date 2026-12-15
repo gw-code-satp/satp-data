@@ -44,6 +44,5 @@ For the full rules, see the coding manual and the description of the coding proc
 | `satp_location_matched.csv`, `satp_location_matched_lat_long.csv` | Earlier location training data |
 | `satp_classification.csv` | Earlier export of the cleaned data |
 | `gemma_counts_output.csv` | Count extraction output from Gemma |
-| `shrid_loc_names.csv` | SHRUG Census 2011 place names (CC BY-NC-SA 4.0) |
 
 Incident reports come from SATP; see SATP's [terms of use](https://www.satp.org/disclaimer).
