@@ -22,17 +22,20 @@ For the full rules, see the coding manual and the description of the coding proc
 - **Source pages.** Incidents were coded from SATP's pages as they stood at the time, including state timelines from an earlier version of the site. Some coded incidents no longer appear on the current site, and summaries were trimmed (lead-ins, report dates, and source credits removed), so they do not match SATP's current text word for word.
 - **Location variables.** Besides state and district, coders recorded the block, village, other named places (police stations, forests, camps), and constituency. Latitude and longitude were added later by a separate team, who looked up each village name in Google Maps. Treat the coordinates with caution: some points are fallbacks reused for many different villages rather than village locations.
 - **Incident numbers** are stored as numbers in the CSV files, so the leading zero of state codes 01–09 is dropped (e.g., `0101070701` appears as `101070701`).
+- **Dates** are accurate to about a day. Where a coded date differs from SATP's, the coders often dated a different stage of the same event (the abduction rather than the killing, the encounter rather than a later death), and SATP sometimes files an entry under the wrong day, month, or year. Corrections are tracked in issue #10.
 - **Duplicate removal.** `wrangle_satp.qmd` drops every row whose summary text appears more than once (808 of 10,729 rows), leaving 9,921 incidents. Most of these are reports the coders split into several incidents, or incidents coded twice. They are kept in `satp_duplicates.csv` for recoding.
-- **Known issue.** In `satp_classification.csv` and `random_300.csv`, the `latitude` and `longitude` columns are swapped.
 
 ## Files
 
 | File | Contents |
 |---|---|
 | `satp-dataset.xlsx` | The coded data as entered (sheet `analysis`) |
-| `wrangle_satp.qmd` | Cleans the coded data; writes `satp_clean.csv` and `random_300.csv` |
+| `wrangle_satp.qmd` | Cleans the coded data; writes `satp_clean.csv` |
 | `satp_clean.csv` | Cleaned incident-level data, one row per incident |
 | `satp_duplicates.csv` | Rows dropped as duplicates, kept for recoding |
+| `check_dates.R` | Lists incidents whose date disagrees with the date in the incident number; writes `date_corrections.csv` |
+| `satp_dates.csv` | Dates settled from SATP's text (written by `location-labeling/satp_dates.py`) |
+| `summary_corrections.csv` | Summaries replaced because they held text from another event |
 | `select_vars_for_models.qmd` | Writes one CSV per modeling task from `satp_clean.csv` |
 | `perpetrator.csv`, `action_type.csv`, `target_type.csv` | Classification tasks |
 | `deaths.csv`, `injuries.csv`, `arrests.csv`, `surrenders.csv`, `abductions.csv`, `property_damage.csv` | Count and extraction tasks |
@@ -40,7 +43,6 @@ For the full rules, see the coding manual and the description of the coding proc
 | `location_info_augmented.csv` | Location fields with block and other areas combined, used by the current location models |
 | `satp_location_matched.csv`, `satp_location_matched_lat_long.csv` | Earlier location training data |
 | `satp_classification.csv` | Earlier export of the cleaned data |
-| `random_300.csv` | Random sample of 300 incidents |
 | `gemma_counts_output.csv` | Count extraction output from Gemma |
 | `shrid_loc_names.csv` | SHRUG Census 2011 place names (CC BY-NC-SA 4.0) |
 
