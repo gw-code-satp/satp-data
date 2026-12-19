@@ -267,14 +267,20 @@ satp_recoded_target_types |>
 6. Aspiring Politician, Aspiring Politicians
 7. Other Elite
 
+Three fixes (December 2026, satp-classification issue #5). The high-caste pattern now matches the
+backslash spelling: `"High Caste\\Landowner"` had become the regex `High Caste\Landowner`, which missed 13
+incidents. Other civilian now needs an exact match, since `str_detect(..., "Other")` also caught 155
+"Other Elite" incidents. And its second test read `second_target` instead of `second_civilian_target`,
+which missed 65 incidents with Other Civilian as the second subtype.
+
 ```{r}
 satp_recoded_civilian_target_types <- satp_recoded_target_types |>
   rowwise() |>
   mutate(
     former_maoist = if_else('Former Maoist' %in% c(first_civilian_target, second_civilian_target), 1, 0),
     high_caste_landowner = if_else(
-      !is.na(first_civilian_target) & str_detect(first_civilian_target, regex("High Caste/Landowner|High Caste\\Landowner", ignore_case = TRUE)) |
-      !is.na(second_civilian_target) & str_detect(second_civilian_target, regex("High Caste/Landowner|High Caste\\Landowner", ignore_case = TRUE)), 
+      !is.na(first_civilian_target) & str_detect(first_civilian_target, regex("High Caste[/\\\\]Landowner", ignore_case = TRUE)) |
+      !is.na(second_civilian_target) & str_detect(second_civilian_target, regex("High Caste[/\\\\]Landowner", ignore_case = TRUE)), 
       1, 0),
     police_informer = if_else(
       !is.na(first_civilian_target) & str_detect(first_civilian_target, "Police Informer|Polic Informer") |
@@ -286,10 +292,7 @@ satp_recoded_civilian_target_types <- satp_recoded_target_types |>
       !is.na(second_civilian_target) & str_detect(second_civilian_target, "Aspiring Politician|Aspiring Politicians"), 
       1, 0),
     other_elite = if_else('Other Elite' %in% c(first_civilian_target, second_civilian_target), 1, 0), 
-    other_civilian = if_else(
-      !is.na(first_civilian_target) & str_detect(first_civilian_target, "Other Civilian|Other") | 
-      !is.na(second_civilian_target) & str_detect(second_target, "Other Civilian|Other"), 
-      1, 0)
+    other_civilian = if_else(any(c("Other Civilian", "Other") %in% c(first_civilian_target, second_civilian_target)), 1, 0)
   ) |>
   ungroup() |>
   relocate(former_maoist:other_civilian, .after = second_civilian_target)
