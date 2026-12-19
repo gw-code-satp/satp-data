@@ -24,7 +24,7 @@ satp_data |>
 # dropping civilian and non-Maoist armed group
 perpetrator <- satp_data |>
   filter(perpetrator %in% c("Maoist", "Security", "Unknown")) |> 
-  select(perpetrator, incident_summary)
+  select(incident_number, perpetrator, incident_summary)
 
 write_csv(perpetrator, "data/perpetrator.csv")
 
@@ -37,7 +37,7 @@ Now we select all of the action types and save the data to a csv file along with
 
 ```{r}
 action_type <- satp_data|>
-  select(armed_assault:abduction, incident_summary)
+  select(incident_number, armed_assault:abduction, incident_summary)
 
 write_csv(action_type, "data/action_type.csv")
 
@@ -50,7 +50,7 @@ Select the variables related to target type and save the data to a CSV file alon
 
 ```{r}
 target_type <- satp_data|>
-  select(first_target:other_civilian, incident_summary)
+  select(incident_number, first_target:other_civilian, incident_summary)
 
 write_csv(target_type, "data/target_type.csv")
 

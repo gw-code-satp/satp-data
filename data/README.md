@@ -37,7 +37,7 @@ For the full rules, see the coding manual and the description of the coding proc
 | `satp_dates.csv` | Dates settled from SATP's text (written by `location-labeling/satp_dates.py`) |
 | `summary_corrections.csv` | Summaries replaced because they held text from another event |
 | `select_vars_for_models.qmd` | Writes one CSV per modeling task from `satp_clean.csv` |
-| `perpetrator.csv`, `action_type.csv`, `target_type.csv` | Classification tasks |
+| `perpetrator.csv`, `action_type.csv`, `target_type.csv` | Classification tasks: `incident_number` (joins to `satp_clean.csv`), the labels and the summary |
 | `deaths.csv`, `injuries.csv`, `arrests.csv`, `surrenders.csv`, `abductions.csv`, `property_damage.csv` | Count and extraction tasks |
 | `location_info.csv`, `identifying_info.csv` | Location fields; incident number and date |
 | `location_info_augmented.csv` | Location fields with block and other areas combined, used by the current location models |
